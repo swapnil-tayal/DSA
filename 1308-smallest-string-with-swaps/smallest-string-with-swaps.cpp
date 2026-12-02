@@ -49,20 +49,17 @@ public:
             mp[dj->findPar(i)].push_back(s[i]);
         }
         for(auto &i: mp){
-            sort(i.second.begin(), i.second.end());
+            sort(i.second.rbegin(), i.second.rend());
         }
 
         string res;
-        unordered_map<int, int> mp2;
 
         for(int i=0; i<n; i++){
             if(st.count(i) == 0) res += s[i];
             else{
                 int par = dj->findPar(i);
-                if(mp2.find(par) == mp2.end()) mp2[par] = 0;
-                int idx = mp2[par];
-                res += mp[par][idx];
-                mp2[par] = idx+1;
+                res += mp[par].back();
+                mp[par].pop_back();
             }
         }
         return res;
