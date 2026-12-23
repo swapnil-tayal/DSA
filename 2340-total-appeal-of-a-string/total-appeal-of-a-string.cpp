@@ -2,7 +2,7 @@ class Solution {
 public:
     long long appealSum(string s) {
         
-        map<char, int> mp;
+        unordered_map<char, int> mp;
         long long cur = 0;
         long long ans = 0;
         int n = s.size();
